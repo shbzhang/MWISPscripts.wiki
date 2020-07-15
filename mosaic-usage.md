@@ -82,5 +82,5 @@ HISTORY Mosaic Completeness: [8/9]
 * `mosaic_U_coverage.fits`: an image, a coverage image shows which cells are observed (1=observed, 0=not observed).
 
 ## Tips:  
-* This procedure is only MWSIP project (-5deg < b < 5deg), not a general one!
+* This procedure is only for MWSIP project (-5deg < b < 5deg), not a general one!
 * This procedure can extract spectrum (gl1=gl2, gb1=gb2).
