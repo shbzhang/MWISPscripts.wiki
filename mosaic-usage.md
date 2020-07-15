@@ -15,7 +15,7 @@ T = Sum( T_i x W_i ) / Sum( W_i )
 ## Usage:
 _IDL_  
 ```
-IDL> mosaic, gl1, gl2, gb1, gb2, velo1, velo2 [, sb='U', path='./', /display]
+IDL> mosaic, gl1, gl2, gb1, gb2, velo1, velo2 , sb='U', path='./', /display
 ```
 _python_
 ```
