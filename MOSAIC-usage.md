@@ -1,8 +1,8 @@
 
 |    |   FILE  |  VERSION  |  Dependencies  |
 |--------|--------|--------|-------|
-|   **IDL**   |   [level2/mosaic.pro]() |  1.8     |    [astrolib](https://idlastro.gsfc.nasa.gov/)    |
-|   **Python**   |   [level2/mosaic.py]() |  1.9     |    [numpy](https://numpy.org/), [astropy](https://www.astropy.org/)    |
+|   **IDL**   |   [level2/mosaic.pro](https://github.com/shbzhang/MWISPscripts/blob/master/level2/mosaic.pro) |  1.8     |    [astrolib](https://idlastro.gsfc.nasa.gov/)    |
+|   **Python**   |   [level2/mosaic.py](https://github.com/shbzhang/MWISPscripts/blob/master/level2/mosaic.py) |  1.9     |    [numpy](https://numpy.org/), [astropy](https://www.astropy.org/)    |
 
 **Usage:**  
 _IDL_  
