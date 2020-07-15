@@ -1,18 +1,21 @@
 ## Introduction:
 * Interpolate a datacube along a path,
 
-## Code:
+## Code & Usage
+### IDL
 |    |   File  |  Version  |  Dependencies  |
 |--------|--------|--------|-------|
 |   **IDL**   |   [level2/pvslice.pro](https://github.com/shbzhang/MWISPscripts/blob/master/level2/pvslice.pro) |  2.0     |    [astrolib](https://idlastro.gsfc.nasa.gov/)    |
-|   **Python**   |   [level2/pvslice.py](https://github.com/shbzhang/MWISPscripts/blob/master/level2/pvslice.py) |  2.1     |    [numpy](https://numpy.org/), [scipy](https://www.scipy.org/), [astropy](https://www.astropy.org/)    |
 
-## Usage:
-_IDL_
 ```
 IDL> pvslice, 'XXX.fits', [x1,x2,x3], [y1,y2,y3], width=5, step=0.5, gal=1, spline=0, kernel='', ds9=0
 ```
-_python_
+
+### python
+|    |   File  |  Version  |  Dependencies  |
+|--------|--------|--------|-------|
+|   **Python**   |   [level2/pvslice.py](https://github.com/shbzhang/MWISPscripts/blob/master/level2/pvslice.py) |  2.1     |    [numpy](https://numpy.org/), [scipy](https://www.scipy.org/), [astropy](https://www.astropy.org/)    |
+
 ```
 >>> import pvslice
 >>> pvslice.pvslice('XXX.fits', [[x1,x2,x3], [y1,y2,y3]], width=1, step=0.5, spline=False, pathgal=True, kernel=None)
