@@ -1,7 +1,7 @@
 ## Introduction:
 * MWISP data are stored in FITS format.  
 Each cell (30 x 30 arcmin) contains a 91 x 91 x 16384 datacube and a 91 x 91 RMS image.  
-![Cells](https://pan.cstcloud.cn/s/aSlLEApUQck)  
+![A sketch](https://pan.cstcloud.cn/s/aSlLEApUQck)  
 * Data are summed on a mosaic array weighted on their RMS.  
 W_i = 1 / RMS_i^2  
 T = Sum( T_i x W_i ) / Sum( W_i )
@@ -22,6 +22,20 @@ _python_
 >>> import mosaic
 >>> mosaic.mosaic(gl1, gl2, gb1, gb2, velo1, velo2, sb='U', path=None, output='mosaic', silent=False, display=False)
 ```
+
+## Parameters:
+### args:
+* gl1, gl2, gb1, gb2: float scalar. Galactic coordinate range (in _degree_).  
+* velo1, velo2: float scalar. Velocity range (in **_km/s_**).  
+### kws:
+* sb: string. Sideband, for 12CO, sb='U'; for 13CO, sb='L'; for C18O, sb='L2'
+* path: list of string. The directories containing datacube and rms files.  
+e.g. path=['/share/data/mwisp/G020+00/', '/share/data/mwisp/G030+00/']  
+_In Python, you don't have to set this keyword on SASMA._  
+_In IDL, paths should end with '/'_
+* dispaly: bool. Whether to display the process on a window.
+* output: string. Prefix of file names
+* silent: bool. Python version only. Whether to suppress message in the terminal.
 
 ## Prompt:
 ### Normal running
@@ -53,13 +67,19 @@ Done in 25.046711 seconds.
 `Error - No file in the selected region!`
 ## Product:
 e.g. output = 'mosaic'
-* `mosaic_U.fits`: mosaicked datacube.
+* `mosaic_U.fits`: mosaicked datacube.  
+The following information is appended to the FITS header  
+```
+HISTORY MOSAIC: Jul 15 2020 12:34:30
+HISTORY L from 84.000000 to 85.000000
+HISTORY B from 1.000000 to 2.000000
+HISTORY V from -10.000000 to 10.000000
+HISTORY Mosaic Completeness: [8/9]
+```
 * `mosaic_U_weight.fits`: summed weights.
 * `mosaic_U_rms.fits`: mosaicked rms, or 1/Sqrt(Weight).
-* `mosaic_U_coverage.fits`: a coverage image shows which cell is observed.
+* `mosaic_U_coverage.fits`: a coverage image shows which cells are observed (1=observed, 0=not observed).
 
 ## Tips:  
-gl1, g12, gb1, gb2: units in degree  
-velo1, velo2: units in km/s  
-path: path=['/share/data/mwisp/G020+00', '/share/data/mwisp/G030+00']  
-    _You don't have to set this keyword in python version on SASMA._
+* This procedure is only MWSIP project (-5deg < b < 5deg), not a general one!
+* This procedure can extract spectrum (gl1=gl2, gb1=gb2).
