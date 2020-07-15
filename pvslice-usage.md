@@ -2,7 +2,6 @@
 * Interpolate a datacube along a path,
 
 ## Code & Usage
-### IDL
 |    |   File  |  Version  |  Dependencies  |
 |--------|--------|--------|-------|
 |   **IDL**   |   [level2/pvslice.pro](https://github.com/shbzhang/MWISPscripts/blob/master/level2/pvslice.pro) |  2.0     |    [astrolib](https://idlastro.gsfc.nasa.gov/)    |
@@ -11,7 +10,6 @@
 IDL> pvslice, 'XXX.fits', [x1,x2,x3], [y1,y2,y3], width=5, step=0.5, gal=1, spline=0, kernel='', ds9=0
 ```
 
-### python
 |    |   File  |  Version  |  Dependencies  |
 |--------|--------|--------|-------|
 |   **Python**   |   [level2/pvslice.py](https://github.com/shbzhang/MWISPscripts/blob/master/level2/pvslice.py) |  2.1     |    [numpy](https://numpy.org/), [scipy](https://www.scipy.org/), [astropy](https://www.astropy.org/)    |
@@ -23,46 +21,40 @@ IDL> pvslice, 'XXX.fits', [x1,x2,x3], [y1,y2,y3], width=5, step=0.5, gal=1, spli
 
 ## Parameters:
 ### args:
-* _gl1, gl2, gb1, gb2_: float scalar. Galactic coordinate range (in _degree_).  
-* _velo1, velo2_: float scalar. Velocity range (in **_km/s_**).  
-### kws:
-* _sb_: string. Sideband, for 12CO, sb='U'; for 13CO, sb='L'; for C18O, sb='L2'
-* _path_: list of string. The directories containing datacube and rms files.  
-e.g. path=['/share/data/mwisp/G020+00/', '/share/data/mwisp/G030+00/']  
-_In Python, you don't have to set this keyword on SASMA._  
-_In IDL, paths should end with '/'_
-* _display_: bool. Whether to display the process on a window.
-* _output_: string. Prefix of file names
-* _silent_: bool. Python version only. Whether to suppress message in the terminal.
+* fitsfile : str  
+the file name of datacube.
+* a, d: str or array [IDL]  
+if 'd' is not present, 'a' is a string indicates the file name of the path, in "x y" format  
+or they shoudl be coordinates of the path, a=[x1,x2,x3,...], d=[y1,y2,y3,...]
+* path_coord : str or array-like [python]  
+if path_coord is a string, it should be the file name of the path, in "x y" column format  
+or it should be a list/tuple/ndarray in [ [x1,x2,x3,...], [y1,y2,y3,...] ] format.
+## kws:
+* width : int, optional  
+the width (in pixel unit) of the belt to be averaged, default is 1.
+* step : float, optional  
+resample the input slice path with interval of step (in pixel unit), default is 0.5.
+* spline : bool, optional  
+set to True to do spline interpolation to the input path, the path will become smooth spline. default is False.
+* gal: bool, optional [IDL]  
+set to 1 if the given a, d are in galactic system
+* pathgal : bool, optional [python]  
+set to True if the given path_coord is in galactic system, default is True.
+* kernel: str [IDL] / function object [python], optional  
+If not provided, the pixels on pvslice image are bilinear interpolation of the cube.  
+If provided, kernel should be a 2-dimensional function like kernel=f(x,y), normalization is not needed here. The results will be the convolution result of cube and kernel. At the begining of this file, there is an example of gaussian kernel function.  
+_WARNING - using kernel keyword will be very time-consuming._
 
 ## Prompts:
 ### Normal running
-```
->>> mosaic.mosaic(84,85,1,2,-10,10)
-Mosaic begins:
-GL from 84.000000 to 85.000000
-GB from 1.000000 to 2.000000
-[1/9]Mosaic file /share/data/mwisp/G080+00/0840+010U.fits
-[2/9]Mosaic file /share/data/mwisp/G080+00/0840+015U.fits
-[3/9]FITS file for 0840+020U does not exist.
-[4/9]Mosaic file /share/data/mwisp/G080+00/0845+010U.fits
-[5/9]Mosaic file /share/data/mwisp/G080+00/0845+015U.fits
-[6/9]Mosaic file /share/data/mwisp/G080+00/0845+020U.fits
-[7/9]Mosaic file /share/data/mwisp/G080+00/0850+010U.fits
-[8/9]Mosaic file /share/data/mwisp/G080+00/0850+015U.fits
-[9/9]Mosaic file /share/data/mwisp/G080+00/0850+020U.fits
-Mosaic successfully
-Done in 25.046711 seconds.
-```
+There will be no prompt  
 ### Abnormal
-* Missing RMS file (a warning)  
-`RMS file for [cellname] does not exist`
-* Velocity provided out of fits range  
-`Error - Velocity is out of the channel range!`  
-* Wrong datacube format (**please report this to MWISP group**)  
-`Error - Inconsistent velocity dimension!`
-* No observation  
-`Error - No file in the selected region!`
+* using SPLINE require more than 4 nodes on the path
+`Warning - path node < 4, skip SPLINE interpolation.`
+* Can't find FITS file
+`Error - fits file does not exist.`
+
+* Error - step must be positive.
 
 ## Products:
 e.g. output = 'mosaic'
