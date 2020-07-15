@@ -37,7 +37,7 @@ _In IDL, paths should end with '/'_
 * output: string. Prefix of file names
 * silent: bool. Python version only. Whether to suppress message in the terminal.
 
-## Prompt:
+## Prompts:
 ### Normal running
 ```
 >>> mosaic.mosaic(84,85,1,2,-10,10)
@@ -57,7 +57,7 @@ Mosaic successfully
 Done in 25.046711 seconds.
 ```
 ### Abnormal
-* Missing RMS file  
+* Missing RMS file (a warning)  
 `RMS file for [cellname] does not exist`
 * Velocity provided out of fits range  
 `Error - Velocity is out of the channel range!`  
@@ -65,9 +65,10 @@ Done in 25.046711 seconds.
 `Error - Inconsistent velocity dimension!`
 * No observation  
 `Error - No file in the selected region!`
+
 ## Product:
 e.g. output = 'mosaic'
-* `mosaic_U.fits`: mosaicked datacube.  
+* `mosaic_U.fits`: a datacube, mosaicked data.  
 The following information is appended to the FITS header  
 ```
 HISTORY MOSAIC: Jul 15 2020 12:34:30
@@ -76,9 +77,9 @@ HISTORY B from 1.000000 to 2.000000
 HISTORY V from -10.000000 to 10.000000
 HISTORY Mosaic Completeness: [8/9]
 ```
-* `mosaic_U_weight.fits`: summed weights.
-* `mosaic_U_rms.fits`: mosaicked rms, or 1/Sqrt(Weight).
-* `mosaic_U_coverage.fits`: a coverage image shows which cells are observed (1=observed, 0=not observed).
+* `mosaic_U_weight.fits`: an image, summed weights.
+* `mosaic_U_rms.fits`: an image, mosaicked rms, or 1/Sqrt(Weight).
+* `mosaic_U_coverage.fits`: an image, a coverage image shows which cells are observed (1=observed, 0=not observed).
 
 ## Tips:  
 * This procedure is only MWSIP project (-5deg < b < 5deg), not a general one!
