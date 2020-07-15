@@ -1,14 +1,13 @@
 ## Introduction:
 * MWISP data are stored in FITS format.  
 Each cell (30 x 30 arcmin) contains a 91 x 91 x 16384 datacube and a 91 x 91 RMS image.  
-![test](https://pan.cstcloud.cn/s/aSlLEApUQck)
-![ttt](https://tse1-mm.cn.bing.net/th?id=AMMS_af981ace9f5d5ff93ac809123383b2b4&w=148&h=149&c=8&rs=1&o=5&dpr=2&pid=3.1&rm=2)
+![Cells](https://pan.cstcloud.cn/s/aSlLEApUQck)  
 * Data are summed on a mosaic array weighted on their RMS.  
 W_i = 1 / RMS_i^2  
 T = Sum( T_i x W_i ) / Sum( W_i )
 
 ## Code:
-|    |   FILE  |  VERSION  |  Dependencies  |
+|    |   File  |  Version  |  Dependencies  |
 |--------|--------|--------|-------|
 |   **IDL**   |   [level2/mosaic.pro](https://github.com/shbzhang/MWISPscripts/blob/master/level2/mosaic.pro) |  1.8     |    [astrolib](https://idlastro.gsfc.nasa.gov/)    |
 |   **Python**   |   [level2/mosaic.py](https://github.com/shbzhang/MWISPscripts/blob/master/level2/mosaic.py) |  1.9     |    [numpy](https://numpy.org/), [astropy](https://www.astropy.org/)    |
@@ -25,9 +24,39 @@ _python_
 ```
 
 ## Prompt:
-
+### Normal running
+```
+>>> mosaic.mosaic(84,85,1,2,-10,10)
+Mosaic begins:
+GL from 84.000000 to 85.000000
+GB from 1.000000 to 2.000000
+[1/9]Mosaic file /share/data/mwisp/G080+00/0840+010U.fits
+[2/9]Mosaic file /share/data/mwisp/G080+00/0840+015U.fits
+[3/9]FITS file for 0840+020U does not exist.
+[4/9]Mosaic file /share/data/mwisp/G080+00/0845+010U.fits
+[5/9]Mosaic file /share/data/mwisp/G080+00/0845+015U.fits
+[6/9]Mosaic file /share/data/mwisp/G080+00/0845+020U.fits
+[7/9]Mosaic file /share/data/mwisp/G080+00/0850+010U.fits
+[8/9]Mosaic file /share/data/mwisp/G080+00/0850+015U.fits
+[9/9]Mosaic file /share/data/mwisp/G080+00/0850+020U.fits
+Mosaic successfully
+Done in 25.046711 seconds.
+```
+### Abnormal
+* Missing RMS file  
+`RMS file for [cellname] does not exist`
+* Velocity provided out of fits range  
+`Error - Velocity is out of the channel range!`  
+* Wrong datacube format (**please report this to MWISP group**)  
+`Error - Inconsistent velocity dimension!`
+* No observation  
+`Error - No file in the selected region!`
 ## Product:
-
+e.g. output = 'mosaic'
+* `mosaic_U.fits`: mosaicked datacube.
+* `mosaic_U_weight.fits`: summed weights.
+* `mosaic_U_rms.fits`: mosaicked rms, or 1/Sqrt(Weight).
+* `mosaic_U_coverage.fits`: a coverage image shows which cell is observed.
 
 ## Tips:  
 gl1, g12, gb1, gb2: units in degree  
