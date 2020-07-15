@@ -6,18 +6,19 @@ Each cell (30 x 30 arcmin) contains a 91 x 91 x 16384 datacube and a 91 x 91 RMS
 W_i = 1 / RMS_i^2  
 T = Sum( T_i x W_i ) / Sum( W_i )
 
-## Code:
+## Code & Usage:
 |    |   File  |  Version  |  Dependencies  |
 |--------|--------|--------|-------|
 |   **IDL**   |   [level2/mosaic.pro](https://github.com/shbzhang/MWISPscripts/blob/master/level2/mosaic.pro) |  1.8     |    [astrolib](https://idlastro.gsfc.nasa.gov/)    |
-|   **Python**   |   [level2/mosaic.py](https://github.com/shbzhang/MWISPscripts/blob/master/level2/mosaic.py) |  1.9     |    [numpy](https://numpy.org/), [astropy](https://www.astropy.org/)    |
 
-## Usage:
-_IDL_  
 ```
 IDL> mosaic, gl1, gl2, gb1, gb2, velo1, velo2 , sb='U', path='./', /display
 ```
-_python_
+
+|    |   File  |  Version  |  Dependencies  |
+|--------|--------|--------|-------|
+|   **Python**   |   [level2/mosaic.py](https://github.com/shbzhang/MWISPscripts/blob/master/level2/mosaic.py) |  1.9     |    [numpy](https://numpy.org/), [astropy](https://www.astropy.org/)    |
+
 ```
 >>> import mosaic
 >>> mosaic.mosaic(gl1, gl2, gb1, gb2, velo1, velo2, sb='U', path=None, output='mosaic', silent=False, display=False)
