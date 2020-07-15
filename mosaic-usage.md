@@ -25,17 +25,17 @@ _python_
 
 ## Parameters:
 ### args:
-* gl1, gl2, gb1, gb2: float scalar. Galactic coordinate range (in _degree_).  
-* velo1, velo2: float scalar. Velocity range (in **_km/s_**).  
+* _gl1, gl2, gb1, gb2_: float scalar. Galactic coordinate range (in _degree_).  
+* _velo1, velo2_: float scalar. Velocity range (in **_km/s_**).  
 ### kws:
-* sb: string. Sideband, for 12CO, sb='U'; for 13CO, sb='L'; for C18O, sb='L2'
-* path: list of string. The directories containing datacube and rms files.  
+* _sb_: string. Sideband, for 12CO, sb='U'; for 13CO, sb='L'; for C18O, sb='L2'
+* _path_: list of string. The directories containing datacube and rms files.  
 e.g. path=['/share/data/mwisp/G020+00/', '/share/data/mwisp/G030+00/']  
 _In Python, you don't have to set this keyword on SASMA._  
 _In IDL, paths should end with '/'_
-* dispaly: bool. Whether to display the process on a window.
-* output: string. Prefix of file names
-* silent: bool. Python version only. Whether to suppress message in the terminal.
+* _display_: bool. Whether to display the process on a window.
+* _output_: string. Prefix of file names
+* _silent_: bool. Python version only. Whether to suppress message in the terminal.
 
 ## Prompts:
 ### Normal running
@@ -66,7 +66,7 @@ Done in 25.046711 seconds.
 * No observation  
 `Error - No file in the selected region!`
 
-## Product:
+## Products:
 e.g. output = 'mosaic'
 * `mosaic_U.fits`: a datacube, mosaicked data.  
 The following information is appended to the FITS header  
