@@ -51,29 +51,17 @@ There will be no prompt
 ### Abnormal
 * using SPLINE require more than 4 nodes on the path
 `Warning - path node < 4, skip SPLINE interpolation.`
-* Can't find FITS file for slicing
+* Can't find FITS file or catalog for slicing
 `Error - fits file does not exist.`
-
 `Error - catalog file does not exits!`
 * Invalid parameters
 `Error - step must be positive.`
 `Error - width must be positive.`
 
-## Products:
-e.g. output = 'mosaic'
-* `mosaic_U.fits`: a datacube, mosaicked data.  
-The following information is appended to the FITS header  
-```
-HISTORY MOSAIC: Jul 15 2020 12:34:30
-HISTORY L from 84.000000 to 85.000000
-HISTORY B from 1.000000 to 2.000000
-HISTORY V from -10.000000 to 10.000000
-HISTORY Mosaic Completeness: [8/9]
-```
-* `mosaic_U_weight.fits`: an image, summed weights.
-* `mosaic_U_rms.fits`: an image, mosaicked rms, or 1/Sqrt(Weight).
-* `mosaic_U_coverage.fits`: an image, a coverage image shows which cells are observed (1=observed, 0=not observed).
+## Products
+* "pvslice.fits": pv map
+* "pvslice.path": the resampled path
+* "pvslice.belt": the outline of the belt
 
-## Tips:  
-* This procedure is only for MWSIP project (-5deg < b < 5deg), not a general one!
-* This procedure can extract spectrum (gl1=gl2, gb1=gb2).
+## Tips
+* this procedure only accept fits in celestial and Galactic system with CDELT1=CDELT2
