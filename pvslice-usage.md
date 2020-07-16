@@ -51,10 +51,13 @@ There will be no prompt
 ### Abnormal
 * using SPLINE require more than 4 nodes on the path
 `Warning - path node < 4, skip SPLINE interpolation.`
-* Can't find FITS file
+* Can't find FITS file for slicing
 `Error - fits file does not exist.`
 
-* Error - step must be positive.
+`Error - catalog file does not exits!`
+* Invalid parameters
+`Error - step must be positive.`
+`Error - width must be positive.`
 
 ## Products:
 e.g. output = 'mosaic'
